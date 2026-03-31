@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 import 'product_detail_screen.dart';
 import 'add_listing_screen.dart';
+import 'chat_list_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -12,6 +13,16 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('TradeHub Marketplace'),
         elevation: 0,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.chat),
+            onPressed: () {
+              Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const ChatListScreen(),
+              ));
+            },
+          )
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),

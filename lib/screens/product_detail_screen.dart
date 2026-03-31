@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import 'chat_detail_screen.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   final Product product;
@@ -53,7 +54,9 @@ class ProductDetailScreen extends StatelessWidget {
                     height: 50,
                     child: ElevatedButton(
                       onPressed: () {
-                        // Will connect to Chat System later
+                        Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => ChatDetailScreen(peerName: 'Seller (${product.sellerId})'),
+                        ));
                       },
                       child: const Text('Contact Seller', style: TextStyle(fontSize: 18)),
                     ),
